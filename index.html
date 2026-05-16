@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سؤال مهم 🤔</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f4f8; /* Clean, soft blue-gray background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden; /* Stops scrollbars from showing when buttons fly */
+        }
+
+        .container {
+            max-width: 600px;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 10;
+            position: relative;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            font-size: 1.2rem;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            font-family: inherit;
+        }
+
+        /* Styling for the correct option */
+        #btn-fayez {
+            background-color: #27ae60; 
+            color: white;
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+            z-index: 10;
+        }
+
+        #btn-fayez:hover {
+            background-color: #219150;
+            transform: scale(1.05);
+        }
+
+        /* Styling for the runaway options */
+        .wrong-btn {
+            background-color: #e74c3c; 
+            color: white;
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+            z-index: 20;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-container">
+        <h1>مين اكثر ولد بحب امه؟</h1>
+        
+        <div class="buttons">
+            <button id="btn-heba" class="wrong-btn">Heba</button>
+            <button id="btn-fayez" onclick="showWinner()">Fayez</button>
+            <button id="btn-hamza" class="wrong-btn">Hamza</button>
+        </div>
+    </div>
+
+    <script>
+        // Grab ALL buttons that have the "wrong-btn" class (Heba and Hamza)
+        const wrongButtons = document.querySelectorAll('.wrong-btn');
+        const mainContainer = document.getElementById('main-container');
+
+        // Apply the runaway logic to both buttons
+        wrongButtons.forEach(btn => {
+            btn.addEventListener('mouseover', function() {
+                // Break it out of the flexbox layout
+                this.style.position = 'absolute';
+                
+                // Keep it inside the screen
+                const maxX = window.innerWidth - this.offsetWidth - 20;
+                const maxY = window.innerHeight - this.offsetHeight - 20;
+                
+                const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+                const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+                
+                // Teleport!
+                this.style.left = randomX + 'px';
+                this.style.top = randomY + 'px';
+            });
+        });
+
+        // What happens when Fayez is clicked
+        function showWinner() {
+            mainContainer.innerHTML = `
+                <h1 style="color: #27ae60; font-size: 2.2rem; margin-bottom: 10px;">طبعاً فايز! 😎</h1>
+                <p style="font-size: 1.3rem; color: #2c3e50;">الوالدة لينا بتعرف هاد الشي كمان ❤️</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
